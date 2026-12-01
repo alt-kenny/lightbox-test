@@ -1,0 +1,17 @@
+@import url("https://fonts.googleapis.com/css2?family=Cedarville+Cursive&display=swap");
+
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    background-color: rgb(14, 54, 78);
+    color: aliceblue;
+    font-family: "Cedarville Cursive", cursive;
+}
+
+img{
+    max-width: 50%;
+}
+
