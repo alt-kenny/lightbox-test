@@ -1,22 +1,27 @@
 @import url("https://fonts.googleapis.com/css2?family=Cedarville+Cursive&display=swap");
 
-*{
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
-body{
+body {
     background-color: rgb(14, 54, 78);
     color: aliceblue;
     font-family: "Cedarville Cursive", cursive;
+    overflow-x: hidden;
 }
 
-img{
+img {
     max-width: 100%;
+    display: block;
 }
 
 /* Class Selectors */
-.home-header{
+.home-header {
     color: deepskyblue;
     text-align: center;
     padding: 20px 0;
@@ -24,60 +29,85 @@ img{
     margin-bottom: 30px;
 }
 
-.gallerie-title{
+.gallerie-title {
     text-align: center;
     padding: 0 16px 20px;
 }
 
-.filter-container{
+.filter-container {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 20px;
+    padding: 40px 16px;
+    overflow: hidden;
 }
 
-.card{
+.card {
     max-width: 220px;
     width: 100%;
-    /* background-color: deepskyblue; */
-    padding-bottom: 12px;
     position: relative;
+    overflow: hidden;
+    will-change: transform;
+    transition: transform 800ms ease-in-out;
 }
 
-.card .card-title, .card .card-tag{
-    opacity: 0;
-    position: absolute;
-    top: 0;
-    color: aliceblue;
-    font-size: 10px;
-} 
-
-.card .card-title{
-    left: 4px;
-}
-.card .card-tag{
-    right: 4px;
-}
-.card:hover{
-    color: darkslategrey;
-    scale: 1.8;
-    transition: all 800ms ease-in-out;
+.card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
 }
 
-.card:hover .card-title, .card:hover .card-tag .card:hover .card:before{
-    opacity: 1;
-    transition: all 800ms ease-in-out
-}
-
-.card::before{
+.card::before {
     content: "";
     position: absolute;
-    opacity: 0;
     inset: 0;
-    background: #0f2630;
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
     background: linear-gradient(
         0deg,
-        rgb(25, 25, 95) 0%,
-        rgba(25, 25, 95, 0.35) 100%
+        deepskyblue 0%,
+        rgba(0, 0, 0, 0.35) 100%
     );
+    will-change: opacity;
+    transition: opacity 800ms ease-in-out;
+}
+
+.card .card-title, .card .card-tag {
+    opacity: 0;
+    position: absolute;
+    top: 4px;
+    z-index: 2;
+    color: aliceblue;
+    font-size: 14px;
+    pointer-events: none;
+    will-change: opacity;
+    transition: opacity 800ms ease-in-out;
+}
+
+.card .card-title {
+    left: 4px;
+}
+
+.card .card-tag {
+    right: 4px;
+}
+
+.card:hover {
+    z-index: 10;
+}
+
+.card:hover img{
+    transform: scale(1.25);
+    transition: transform 800ms ease-in-out;
+}
+
+.card:hover .card-title, .card:hover .card-tag, .card:hover::before {
+    opacity: 1;
+}
+
+footer {
+    text-align: center;
+    padding: 20px 0;
 }
