@@ -29,6 +29,10 @@ img {
     margin-bottom: 30px;
 }
 
+#home-header h1{
+    color: aliceblue;
+}
+
 .gallerie-title {
     text-align: center;
     padding: 0 16px 20px;
