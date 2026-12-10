@@ -53,13 +53,14 @@ img {
     position: relative;
     overflow: hidden;
     will-change: transform;
-    transition: transform 800ms ease-in-out;
+    transition: transform 500ms ease-in-out;
 }
 
 .card img {
     width: 100%;
     height: 150px;
     object-fit: cover;
+    transition: transform 500ms ease-in-out;
 }
 
 .card::before {
@@ -71,11 +72,11 @@ img {
     pointer-events: none;
     background: linear-gradient(
         0deg,
-        deepskyblue 0%,
+        rgb(14, 54, 78) 0%,
         rgba(0, 0, 0, 0.35) 100%
     );
     will-change: opacity;
-    transition: opacity 800ms ease-in-out;
+    transition: opacity 500ms ease-in-out;
 }
 
 .card .card-title, .card .card-tag {
@@ -86,7 +87,7 @@ img {
     font-size: 14px;
     pointer-events: none;
     will-change: opacity;
-    transition: opacity 800ms ease-in-out;
+    transition: opacity 500ms ease-in-out;
 }
 
 .card .card-title {
@@ -105,7 +106,6 @@ img {
 
 .card:hover img{
     transform: scale(1.25);
-    transition: transform 800ms ease-in-out;
 }
 
 .card:hover .card-title, .card:hover .card-tag, .card:hover::before {
